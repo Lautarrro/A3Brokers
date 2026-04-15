@@ -1,3 +1,7 @@
+// ===== EMAILJS INIT =====
+// Reemplazá YOUR_PUBLIC_KEY con tu clave pública de emailjs.com
+emailjs.init('nl1NMG8Fvuuc6arOU');
+
 // ===== HAMBURGER MENU =====
 const hamburger = document.getElementById('hamburger');
 const mobileMenu = document.getElementById('mobileMenu');
@@ -10,7 +14,6 @@ function closeMobile() {
   mobileMenu.classList.remove('open');
 }
 
-// Cerrar menú al hacer click afuera
 document.addEventListener('click', (e) => {
   if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) {
     mobileMenu.classList.remove('open');
@@ -42,16 +45,16 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   });
 });
 
-// ===== FORMULARIO → ENVÍO POR EMAIL =====
+// ===== FORMULARIO =====
 function enviarFormulario() {
   const nombre   = document.getElementById('nombre').value.trim();
   const apellido = document.getElementById('apellido').value.trim();
   const telefono = document.getElementById('telefono').value.trim();
+  const ciudad   = document.getElementById('ciudad').value.trim();
   const email    = document.getElementById('email').value.trim();
   const tipo     = document.getElementById('tipo').value;
   const mensaje  = document.getElementById('mensaje').value.trim();
 
-  // Validación básica
   if (!nombre || !telefono) {
     mostrarError('Por favor completá al menos tu nombre y teléfono.');
     return;
@@ -62,26 +65,49 @@ function enviarFormulario() {
     return;
   }
 
-  // Armar el cuerpo del email
-  const asunto = encodeURIComponent(`Nueva consulta de ${nombre} ${apellido} - A3 Brokers`);
-  const cuerpo = encodeURIComponent(
-    `Hola, llegó una nueva consulta desde la web:\n\n` +
-    `Nombre: ${nombre} ${apellido}\n` +
-    `Teléfono/WhatsApp: ${telefono}\n` +
-    `Email: ${email || 'No proporcionado'}\n` +
-    `Tipo de cobertura: ${tipo || 'No especificado'}\n` +
-    `\nMensaje:\n${mensaje || 'Sin mensaje adicional'}`
-  );
+  const btn = document.querySelector('.btn-form');
+  btn.disabled = true;
+  btn.textContent = 'Enviando...';
 
-  // Abrir cliente de email con los datos prellenados
-  const mailtoLink = `mailto:a3brokers@gmail.com?subject=${asunto}&body=${cuerpo}`;
-  window.location.href = mailtoLink;
+  // Parámetros que se mapean al template de EmailJS
+  const templateParams = {
+    nombre:    `${nombre} ${apellido}`.trim(),
+    telefono:  telefono,
+    ciudad:    ciudad || 'No especificada',
+    email:     email  || 'No proporcionado',
+    tipo:      tipo   || 'No especificado',
+    mensaje:   mensaje || 'Sin mensaje adicional',
+  };
 
-  // Mostrar confirmación en la página
-  setTimeout(() => {
-    document.getElementById('formContainer').style.display = 'none';
-    document.getElementById('formSuccess').style.display = 'block';
-  }, 800);
+  // Reemplazá YOUR_SERVICE_ID y YOUR_TEMPLATE_ID con los tuyos de emailjs.com
+  emailjs.send('service_xwkkpzw', 'template_3aa84hj', templateParams)
+    .then(() => {
+      mostrarExito(nombre, tipo, mensaje, ciudad);
+    })
+    .catch((err) => {
+      console.error('EmailJS error:', err);
+      mostrarError('Hubo un error al enviar. Escribinos directamente por WhatsApp.');
+      btn.disabled = false;
+      btn.textContent = 'Quiero que me contacten →';
+    });
+}
+
+function mostrarExito(nombre, tipo, descripcion, ciudad) {
+  // Armar mensaje de WhatsApp con los datos del formulario
+  const partes = [
+    `Hola! Soy *${nombre}* y me interesa una cobertura médica.`,
+    tipo       ? `*Tipo de cobertura:* ${tipo}` : null,
+    ciudad     ? `*Ciudad:* ${ciudad}` : null,
+    descripcion ? `*Descripción:* ${descripcion}` : null,
+    `_Consulta enviada desde la web de A3 Brokers._`
+  ].filter(Boolean);
+
+  const waMsg = encodeURIComponent(partes.join('\n'));
+  const waLink = `https://wa.me/5492216988556?text=${waMsg}`;
+
+  document.getElementById('waSuccessBtn').href = waLink;
+  document.getElementById('formContainer').style.display = 'none';
+  document.getElementById('formSuccess').style.display = 'block';
 }
 
 function validarEmail(email) {
@@ -89,7 +115,6 @@ function validarEmail(email) {
 }
 
 function mostrarError(msg) {
-  // Eliminar toast previo si existe
   const prev = document.getElementById('toast-error');
   if (prev) prev.remove();
 
@@ -102,7 +127,6 @@ function mostrarError(msg) {
     padding: '12px 20px', borderRadius: '12px',
     fontSize: '0.9rem', fontFamily: "'DM Sans', sans-serif",
     boxShadow: '0 4px 20px rgba(0,0,0,0.15)',
-    animation: 'fadeInUp 0.3s ease',
     maxWidth: '300px'
   });
   document.body.appendChild(toast);
@@ -112,9 +136,5 @@ function mostrarError(msg) {
 // ===== NAVBAR SCROLL SHADOW =====
 window.addEventListener('scroll', () => {
   const nav = document.querySelector('nav');
-  if (window.scrollY > 20) {
-    nav.style.boxShadow = '0 2px 20px rgba(0,0,0,0.08)';
-  } else {
-    nav.style.boxShadow = 'none';
-  }
+  nav.style.boxShadow = window.scrollY > 20 ? '0 2px 20px rgba(0,0,0,0.08)' : 'none';
 });

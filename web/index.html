@@ -5,18 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>A3 Brokers | Cobertura Médica Privada</title>
   <meta name="description" content="Broker de medicina prepaga en La Plata. Cotizamos Avalian, Medife, Omint, Swiss Medical, Sancor Salud, Prevención Salud y más." />
+  <link rel="icon" type="image/x-icon" href="images/a3_brokers_icon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
 <body>
 
 <!-- ===== NAV ===== -->
 <nav>
   <div class="nav-logo">
-    <img src="images/a3brok.png" alt="Logo A3 Brokers" />
-    <span class="logo">A3<span> Brokers</span></span>
+    <span class="nav-logo-text"><span class="nav-logo-a3">A3</span><span class="nav-logo-brokers"> Brokers</span></span>
   </div>
   <ul class="nav-links">
     <li><a href="#nosotros">Nosotros</a></li>
@@ -228,11 +229,6 @@
       <h3>Sin costo adicional</h3>
       <p>Nuestro servicio es completamente gratuito para vos. Percibimos una comisión de la prepaga elegida, sin afectar tu precio.</p>
     </div>
-    <div class="porque-card fade-in" style="border-top:3px solid var(--verde);">
-      <div class="porque-icon"><i class="bi bi-handshake"></i></div>
-      <h3>Acompañamiento real</h3>
-      <p>No desaparecemos al firmar. Te asistimos ante consultas, autorizaciones o cualquier situación con tu prepaga.</p>
-    </div>
     <div class="porque-card fade-in" style="border-top:3px solid var(--azul);">
       <div class="porque-icon"><i class="bi bi-globe-americas"></i></div>
       <h3>Operamos en todo el país</h3>
@@ -334,6 +330,10 @@
           <input type="tel" id="telefono" placeholder="+54 9 221 000-0000" />
         </div>
         <div class="form-group">
+          <label for="ciudad">Ciudad</label>
+          <input type="text" id="ciudad" placeholder="Ej: La Plata, Buenos Aires..." />
+        </div>
+        <div class="form-group">
           <label for="email">Email</label>
           <input type="email" id="email" placeholder="tu@email.com" />
         </div>
@@ -357,7 +357,7 @@
         <div class="check"><i class="bi bi-check-circle-fill"></i></div>
         <h3>¡Recibimos tu consulta!</h3>
         <p>Te contactamos en las próximas 24 horas hábiles con opciones personalizadas. ¡Gracias por elegirnos!</p>
-        <a href="https://wa.me/5492216988556" target="_blank" class="btn-primario" style="display:inline-block; margin-top:1.5rem;">
+        <a id="waSuccessBtn" href="https://wa.me/5492216988556" target="_blank" class="btn-primario" style="display:inline-block; margin-top:1.5rem;">
           También escribinos por WhatsApp →
         </a>
       </div>
