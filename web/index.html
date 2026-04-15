@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A3 Brokers | Cobertura Médica Privada</title>
+  <meta name="description" content="Broker de medicina prepaga en La Plata. Cotizamos Avalian, Medife, Omint, Swiss Medical, Sancor Salud, Prevención Salud y más." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <div class="nav-logo">
+    <img src="images/a3brok.png" alt="Logo A3 Brokers" />
+    <span class="logo">A3<span> Brokers</span></span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#coberturas">Coberturas</a></li>
+    <li><a href="#como-funciona">Cómo funciona</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="#contacto" class="nav-cta">Cotizar ahora</a>
+  <button class="hamburger" id="hamburger" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MENÚ MOBILE -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#nosotros" onclick="closeMobile()">Nosotros</a>
+  <a href="#coberturas" onclick="closeMobile()">Coberturas</a>
+  <a href="#como-funciona" onclick="closeMobile()">Cómo funciona</a>
+  <a href="#contacto" onclick="closeMobile()">Contacto</a>
+  <a href="#contacto" onclick="closeMobile()" class="btn-primario" style="text-align:center; margin-top:0.5rem;">Cotizar ahora</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="inicio">
+  <div class="hero-content">
+    <div class="hero-tag">Broker independiente · La Plata, Buenos Aires</div>
+    <h1>Tu cobertura médica<br /><em>en las mejores manos</em></h1>
+    <p>Somos brokers especializados en medicina prepaga. Comparamos las principales prepagas del mercado y te ayudamos a elegir la cobertura que más se adapta a vos y tu familia, sin costo adicional.</p>
+    <div class="hero-btns">
+      <a href="#contacto" class="btn-primario">Quiero cotizar gratis →</a>
+      <a href="#coberturas" class="btn-secundario">Ver coberturas</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card-main">
+      <div class="card-header">
+        <div class="card-avatar">
+          <img src="images/a3brok.png" alt="A3 Brokers" />
+        </div>
+        <div class="card-info">
+          <strong>A3 Brokers</strong>
+          <p>Especialistas en prepagas</p>
+        </div>
+      </div>
+      <div class="card-stat">
+        <div class="card-stat-label">Prepagas disponibles</div>
+        <div class="card-stat-value">8+ opciones</div>
+      </div>
+      <div class="card-stat">
+        <div class="card-stat-label">Tiempo de cotización</div>
+        <div class="card-stat-value">24 hs hábiles</div>
+      </div>
+      <div class="card-badges">
+        <span class="badge">Sin costo</span>
+        <span class="badge">Todo el país</span>
+        <span class="badge">Asesoramiento</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CARRUSEL DE COBERTURAS ===== -->
+<section class="coberturas-section" id="coberturas">
+  <div class="coberturas-header fade-in">
+    <div class="section-tag">Coberturas</div>
+    <h2>Trabajamos con las mejores prepagas</h2>
+    <p>Accedé a las principales prepagas de Argentina a través de un solo broker de confianza.</p>
+  </div>
+
+  <div class="carrusel-wrapper">
+    <div class="carrusel-track" id="carruselTrack">
+
+      <!-- Tarjeta: Avalian -->
+      <div class="prepaga-card">
+        <img
+          src="images/avalian.jpeg"
+          alt="Avalian"
+          onerror="this.style.display='none'; this.nextElementSibling.style.fontSize='1rem'; this.nextElementSibling.style.color='var(--verde)';"
+        />
+        <span>Avalian</span>
+      </div>
+
+      <!-- Tarjeta: Medife -->
+      <div class="prepaga-card">
+        <img
+          src="images/medife.png"
+          alt="Medife"
+          onerror="this.style.display='none';"
+        />
+        <span>Medife</span>
+      </div>
+
+      <!-- Tarjeta: Omint -->
+      <div class="prepaga-card">
+        <img
+          src="images/omint.png"
+          alt="Omint"
+          onerror="this.style.display='none';"
+        />
+        <span>Omint</span>
+      </div>
+
+      <!-- Tarjeta: Prevención Salud -->
+      <div class="prepaga-card">
+        <img
+          src="images/prevSalud.jpeg"
+          alt="Prevención Salud"
+          onerror="this.style.display='none';"
+        />
+        <span>Prevención Salud</span>
+      </div>
+
+      <!-- Tarjeta: Sancor Salud -->
+      <div class="prepaga-card">
+        <img
+          src="images/sancor.png"
+          alt="Sancor Salud"
+          onerror="this.style.display='none';"
+        />
+        <span>Sancor Salud</span>
+      </div>
+
+      <!-- Tarjeta: Swiss Medical -->
+      <div class="prepaga-card">
+        <img
+          src="images/swissMedical.png"
+          alt="Swiss Medical"
+          onerror="this.style.display='none';"
+        />
+        <span>Swiss Medical</span>
+      </div>
+
+      <!-- Tarjeta: DoctorRed -->
+      <div class="prepaga-card">
+        <img
+          src="images/doctored.png"
+          alt="DoctorRed"
+          onerror="this.style.display='none';"
+        />
+        <span>DoctorRed</span>
+      </div>
+
+      <!-- Tarjeta: Premedic -->
+      <div class="prepaga-card">
+        <img
+          src="images/premedic.png"
+          alt="Premedic"
+          onerror="this.style.display='none';"
+        />
+        <span>Premedic</span>
+      </div>
+
+      <!-- ↓ Duplicados para loop infinito ↓ -->
+      <div class="prepaga-card">
+        <img src="images/avalian.jpeg" alt="Avalian" onerror="this.style.display='none';" />
+        <span>Avalian</span>
+      </div>
+      <div class="prepaga-card">
+        <img src="images/medife.png" alt="Medife" onerror="this.style.display='none';" />
+        <span>Medife</span>
+      </div>
+      <div class="prepaga-card">
+        <img src="images/omint.png" alt="Omint" onerror="this.style.display='none';" />
+        <span>Omint</span>
+      </div>
+      <div class="prepaga-card">
+        <img src="images/prevSalud.jpeg" alt="Prevención Salud" onerror="this.style.display='none';" />
+        <span>Prevención Salud</span>
+      </div>
+      <div class="prepaga-card">
+        <img src="images/sancorSalud.png" alt="Sancor Salud" onerror="this.style.display='none';" />
+        <span>Sancor Salud</span>
+      </div>
+      <div class="prepaga-card">
+        <img src="images/swissMedical.png" alt="Swiss Medical" onerror="this.style.display='none';" />
+        <span>Swiss Medical</span>
+      </div>
+      <div class="prepaga-card">
+        <img src="images/doctorRed.png" alt="DoctorRed" onerror="this.style.display='none';" />
+        <span>DoctorRed</span>
+      </div>
+      <div class="prepaga-card">
+        <img src="images/premedic.png" alt="Premedic" onerror="this.style.display='none';" />
+        <span>Premedic</span>
+      </div>
+
+    </div>
+  </div>
+  <p style="text-align:center; font-size:0.8rem; color:var(--texto-suave); margin-top:1.5rem;">
+    ¿No encontrás tu prepaga actual? Igual podemos ayudarte. <a href="#contacto" style="color:var(--verde); font-weight:500;">Consultanos →</a>
+  </p>
+</section>
+
+<!-- ===== POR QUÉ A3 ===== -->
+<section id="nosotros">
+  <div class="fade-in">
+    <div class="section-tag">Por qué elegirnos</div>
+    <h2 class="section-title">La diferencia de trabajar con un broker</h2>
+    <p class="section-subtitle">No somos empleados de ninguna prepaga. Trabajamos para vos, con acceso a todas las opciones del mercado.</p>
+  </div>
+  <div class="porque-grid">
+    <div class="porque-card fade-in" style="border-top:3px solid var(--verde);">
+      <div class="porque-icon"><i class="bi bi-search"></i></div>
+      <h3>Comparamos por vos</h3>
+      <p>Analizamos las opciones disponibles según tu edad, grupo familiar y presupuesto para mostrarte lo que realmente te conviene.</p>
+    </div>
+    <div class="porque-card fade-in" style="border-top:3px solid var(--azul);">
+      <div class="porque-icon"><i class="bi bi-cash-coin"></i></div>
+      <h3>Sin costo adicional</h3>
+      <p>Nuestro servicio es completamente gratuito para vos. Percibimos una comisión de la prepaga elegida, sin afectar tu precio.</p>
+    </div>
+    <div class="porque-card fade-in" style="border-top:3px solid var(--verde);">
+      <div class="porque-icon"><i class="bi bi-handshake"></i></div>
+      <h3>Acompañamiento real</h3>
+      <p>No desaparecemos al firmar. Te asistimos ante consultas, autorizaciones o cualquier situación con tu prepaga.</p>
+    </div>
+    <div class="porque-card fade-in" style="border-top:3px solid var(--azul);">
+      <div class="porque-icon"><i class="bi bi-globe-americas"></i></div>
+      <h3>Operamos en todo el país</h3>
+      <p>Con base en La Plata, gestionamos coberturas para clientes en toda la Argentina de forma 100% digital.</p>
+    </div>
+    <div class="porque-card fade-in" style="border-top:3px solid var(--verde);">
+      <div class="porque-icon"><i class="bi bi-lightning-charge"></i></div>
+      <h3>Rápido y simple</h3>
+      <p>En menos de 24 horas hábiles tenés tu cotización comparada y lista para analizar con nosotros.</p>
+    </div>
+    <div class="porque-card fade-in" style="border-top:3px solid var(--azul);">
+      <div class="porque-icon"><i class="bi bi-clipboard-check"></i></div>
+      <h3>Gestión del alta</h3>
+      <p>Nos encargamos de todos los trámites para que tu cobertura esté activa sin que tengas que moverte.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PLANES ===== -->
+<section style="padding-top:0">
+  <div class="fade-in">
+    <div class="section-tag">Planes</div>
+    <h2 class="section-title">Para cada necesidad</h2>
+    <p class="section-subtitle">Trabajamos con planes individuales, familiares y corporativos en todas las prepagas del mercado.</p>
+  </div>
+  <div class="planes-grid">
+    <div class="porque-card fade-in" style="border-top:3px solid var(--verde);">
+      <div class="porque-icon"><i class="bi bi-person"></i></div>
+      <h3>Plan individual</h3>
+      <p>Cobertura médica completa para una persona. Ideal para quienes buscan acceder a un sistema privado de calidad sin cargas innecesarias.</p>
+    </div>
+    <div class="porque-card fade-in" style="border-top:3px solid var(--verde);">
+      <div class="porque-icon"><i class="bi bi-people"></i></div>
+      <h3>Plan familiar</h3>
+      <p>Protección para todo el grupo familiar bajo un mismo plan. Cotizamos según edades y necesidades específicas de cada integrante.</p>
+    </div>
+    <div class="porque-card fade-in" style="border-top:3px solid var(--verde);">
+      <div class="porque-icon"><i class="bi bi-building"></i></div>
+      <h3>Plan corporativo</h3>
+      <p>Cobertura para equipos de trabajo de cualquier tamaño. Beneficio para empleados con condiciones especiales para empresas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CÓMO FUNCIONA ===== -->
+<div style="padding: 0 5% 80px;">
+  <section class="como-section" id="como-funciona">
+    <div class="fade-in">
+      <div class="section-tag">Proceso</div>
+      <h2 class="section-title">Así de simple es trabajar con A3</h2>
+      <p class="section-subtitle">En cuatro pasos tenés tu cobertura lista, sin papelerío innecesario.</p>
+    </div>
+    <div class="pasos">
+      <div class="paso fade-in">
+        <div class="paso-num">01</div>
+        <h3>Nos contactás</h3>
+        <p>Completás el formulario o nos escribís por WhatsApp con tus datos básicos y lo que estás buscando.</p>
+      </div>
+      <div class="paso fade-in">
+        <div class="paso-num">02</div>
+        <h3>Te cotizamos</h3>
+        <p>En menos de 24 horas te enviamos opciones comparadas de las principales prepagas, con precios y coberturas detalladas.</p>
+      </div>
+      <div class="paso fade-in">
+        <div class="paso-num">03</div>
+        <h3>Elegís tu plan</h3>
+        <p>Te asesoramos para que entiendas cada opción y tomes la decisión más conveniente para tu situación.</p>
+      </div>
+      <div class="paso fade-in">
+        <div class="paso-num">04</div>
+        <h3>Gestionamos el alta</h3>
+        <p>Nos encargamos de todos los trámites necesarios para que tu cobertura esté activa lo antes posible.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== CONTACTO ===== -->
+<section id="contacto">
+  <div class="contacto-section">
+
+    <!-- Formulario primero -->
+    <div class="form-wrapper fade-in">
+      <div id="formContainer">
+        <p class="form-title">Solicitá tu cotización</p>
+        <p class="form-subtitle">Completá tus datos y te contactamos a la brevedad. Sin compromiso y sin costo.</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" placeholder="Tu nombre" />
+          </div>
+          <div class="form-group">
+            <label for="apellido">Apellido</label>
+            <input type="text" id="apellido" placeholder="Tu apellido" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="telefono">Teléfono / WhatsApp *</label>
+          <input type="tel" id="telefono" placeholder="+54 9 221 000-0000" />
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="tu@email.com" />
+        </div>
+        <div class="form-group">
+          <label for="tipo">Tipo de cobertura</label>
+          <select id="tipo">
+            <option value="">Seleccioná una opción</option>
+            <option>Individual</option>
+            <option>Familiar</option>
+            <option>Corporativo / Empresa</option>
+            <option>No sé, necesito asesoramiento</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="mensaje">Contanos más (opcional)</label>
+          <textarea id="mensaje" placeholder="Edad, grupo familiar, presupuesto aproximado, prepaga actual..."></textarea>
+        </div>
+        <button class="btn-form" onclick="enviarFormulario()">Quiero que me contacten →</button>
+      </div>
+      <div class="form-success" id="formSuccess">
+        <div class="check"><i class="bi bi-check-circle-fill"></i></div>
+        <h3>¡Recibimos tu consulta!</h3>
+        <p>Te contactamos en las próximas 24 horas hábiles con opciones personalizadas. ¡Gracias por elegirnos!</p>
+        <a href="https://wa.me/5492216988556" target="_blank" class="btn-primario" style="display:inline-block; margin-top:1.5rem;">
+          También escribinos por WhatsApp →
+        </a>
+      </div>
+    </div>
+
+    <!-- Info de contacto -->
+    <div class="contacto-info fade-in">
+      <div class="section-tag">Contacto</div>
+      <h2 class="section-title">¿Preferís contactarnos directamente?</h2>
+      <p style="color:var(--texto-suave); font-size:1rem; line-height:1.7; margin-bottom:2rem;">
+        Estamos disponibles para responder tus dudas por el canal que prefieras. Te respondemos rápido.
+      </p>
+      <div class="contacto-dato">
+        <div class="contacto-dato-icon"><i class="bi bi-geo-alt-fill"></i></div>
+        <div class="contacto-dato-texto">
+          <strong>Ubicación</strong>
+          <span>La Plata, Buenos Aires — Operamos en todo el país</span>
+        </div>
+      </div>
+      <div class="contacto-dato">
+        <div class="contacto-dato-icon"><i class="bi bi-whatsapp"></i></div>
+        <div class="contacto-dato-texto">
+          <strong>WhatsApp</strong>
+          <a href="https://wa.me/5492216988556" target="_blank">+54 9 221 698-8556</a>
+        </div>
+      </div>
+      <div class="contacto-dato">
+        <div class="contacto-dato-icon"><i class="bi bi-envelope-fill"></i></div>
+        <div class="contacto-dato-texto">
+          <strong>Email</strong>
+          <a href="mailto:a3brokers@gmail.com">a3brokers@gmail.com</a>
+        </div>
+      </div>
+      <div class="contacto-dato">
+        <div class="contacto-dato-icon"><i class="bi bi-clock"></i></div>
+        <div class="contacto-dato-texto">
+          <strong>Tiempo de respuesta</strong>
+          <span>Cotización en menos de 24 horas hábiles</span>
+        </div>
+      </div>
+
+      <!-- Botones de redes -->
+      <div class="redes-contacto">
+        <a href="https://wa.me/5492216988556" target="_blank" class="red-btn whatsapp">
+          <i class="bi bi-whatsapp"></i>
+          WhatsApp
+        </a>
+        <a href="https://instagram.com/a3brokers" target="_blank" class="red-btn instagram">
+          <i class="bi bi-instagram"></i>
+          @a3brokers
+        </a>
+        <a href="mailto:a3brokers@gmail.com" class="red-btn email">
+          <i class="bi bi-envelope-fill"></i>
+          Email
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo">A3<span> Brokers</span></span>
+      <p>Broker de comercialización de coberturas médicas privadas. Con base en La Plata, operamos en todo el país.</p>
+      <div class="footer-social">
+        <a href="https://instagram.com/a3brokers" target="_blank" title="Instagram">
+          <i class="bi bi-instagram"></i>
+        </a>
+        <a href="https://wa.me/5492216988556" target="_blank" title="WhatsApp">
+          <i class="bi bi-whatsapp"></i>
+        </a>
+        <a href="mailto:a3brokers@gmail.com" title="Email">
+          <i class="bi bi-envelope-fill"></i>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navegación</h4>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#coberturas">Coberturas</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <div class="footer-col">
+      <h4>Prepagas</h4>
+      <span>Avalian</span>
+      <span>Medife</span>
+      <span>Omint</span>
+      <span>Prevención Salud</span>
+      <span>Sancor Salud</span>
+      <span>Swiss Medical</span>
+      <span>DoctorRed · Premedic</span>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <a href="https://wa.me/5492216988556" target="_blank">+54 9 221 698-8556</a>
+      <a href="mailto:a3brokers@gmail.com">a3brokers@gmail.com</a>
+      <a href="https://instagram.com/a3brokers" target="_blank">@a3brokers</a>
+      <span>La Plata, Buenos Aires</span>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 A3 Brokers · La Plata, Buenos Aires</span>
+    <span>Broker independiente de medicina prepaga</span>
+  </div>
+</footer>
+
+<!-- ===== WHATSAPP FLOTANTE ===== -->
+<a href="https://wa.me/5492216988556" target="_blank" class="wa-float" aria-label="Contactar por WhatsApp">
+  <i class="bi bi-whatsapp"></i>
+</a>
+
+<script src="script.js"></script>
+</body>
+</html>
